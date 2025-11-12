@@ -1,14 +1,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <sys/wait.h>
 
 int main(void)
 {
-    char *N = "";
+    //char *N = "";
+    int numero = 0;
     pid_t ritorno = fork();
 
     printf("Inserisci il numero di processi da creare:\t");
-    fgets(N, 255, stdin);
+    scanf("%d", numero);
+    fflush(stdin);
+    //fgets(N, 255, stdin);
 
     if (ritorno == -1)
     {
@@ -16,7 +20,7 @@ int main(void)
         exit(-1);
     }
 
-    for (int i = 0; i < (int)N; i++)
+    for (int i = 0; i < numero; i++)
     {
         if (ritorno == 0)
         {
@@ -25,10 +29,10 @@ int main(void)
         else
         {
             printf("Processo padre con PID %d", getpid());
+            wait(10);
+            break;
         }
     }
-
-
 
     return 0;
 }
